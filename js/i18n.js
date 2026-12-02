@@ -291,6 +291,13 @@
     return currentLang;
   }
 
+  // Inside Schoolwijs, saved values only arrive after connect(): read them again then.
+  function restoreLang(fallback) {
+    const lang = readSavedLang() || fallback;
+    if (STRINGS[lang]) currentLang = lang;
+    return currentLang;
+  }
+
   function dict() {
     return STRINGS[currentLang] || STRINGS.en;
   }
@@ -299,6 +306,7 @@
     STRINGS,
     getLang,
     setLang,
+    restoreLang,
     dict,
   };
 })(window);

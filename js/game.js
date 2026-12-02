@@ -1320,6 +1320,11 @@
     global.requestAnimationFrame(tick);
 
     withSchoolwijs((sw) => {
+      // Saved language first, otherwise the speler's locale (e.g. nl-BE -> nl).
+      I18n.restoreLang((sw.context.locale || '').slice(0, 2));
+      applyLanguage();
+    });
+    withSchoolwijs((sw) => {
       sw.progress(state.completedMissions.size, MISSION_IDS.length);
       sw.ready();
     });
