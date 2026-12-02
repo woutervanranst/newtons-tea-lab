@@ -22,5 +22,5 @@
   },
   "authors": ["Wouter Van Ranst"],
   "license": "CC-BY-NC-4.0",
-  "source": { "repo": "https://github.com/schoolwijs/app-newton" }
+  "source": { "repo": "https://github.com/woutervanranst/newtons-tea-lab" }
 }
