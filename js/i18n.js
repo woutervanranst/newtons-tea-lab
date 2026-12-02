@@ -268,11 +268,15 @@
     },
   };
 
-  let currentLang = 'en';
-  try {
-    const saved = global.localStorage && global.localStorage.getItem('newtonsTeaLabLang');
-    if (saved && STRINGS[saved]) currentLang = saved;
-  } catch (_) {}
+  function readSavedLang() {
+    try {
+      const saved = global.localStorage && global.localStorage.getItem('newtonsTeaLabLang');
+      if (saved && STRINGS[saved]) return saved;
+    } catch (_) {}
+    return null;
+  }
+
+  let currentLang = readSavedLang() || 'en';
 
   function getLang() {
     return currentLang;
