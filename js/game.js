@@ -23,6 +23,12 @@
 
   const MISSION_IDS = ['first_brew', 'super_keeper', 'arctic_cool', 'compare_curves'];
 
+  // Schoolwijs SDK (optional): inside the speler it records milestones and progress.
+  const schoolwijs = global.Schoolwijs ? global.Schoolwijs.connect() : null;
+  function withSchoolwijs(fn) {
+    if (schoolwijs) schoolwijs.then(fn).catch((err) => console.warn('Schoolwijs:', err));
+  }
+
   // Exponential mapping from Isolation Factor (0..100%) to k (min^-1)
   function isolationToK(iso) {
     const kMax = 0.08;   // 0% isolation: bare thin flask (~8.7 min half-life)
@@ -271,6 +277,7 @@
     const mission = d.missions[id];
     if (!mission) return;
     state.completedMissions.add(id);
+    reportMission(id);
     renderMissions();
     AudioFX.fanfare();
 
@@ -280,6 +287,15 @@
     toastTimeout = global.setTimeout(() => {
       el.starToast.classList.remove('show');
     }, 3400);
+  }
+
+  function reportMission(id) {
+    const done = state.completedMissions.size;
+    withSchoolwijs(async (sw) => {
+      sw.progress(done, MISSION_IDS.length);
+      await sw.evidence.milestone(id);
+      if (done === MISSION_IDS.length) await sw.evidence.complete();
+    });
   }
 
   function checkMissions() {
@@ -1302,6 +1318,11 @@
     updatePlayPauseUi();
 
     global.requestAnimationFrame(tick);
+
+    withSchoolwijs((sw) => {
+      sw.progress(state.completedMissions.size, MISSION_IDS.length);
+      sw.ready();
+    });
   }
 
   if (document.readyState === 'loading') {
