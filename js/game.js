@@ -289,6 +289,12 @@
     }, 3400);
   }
 
+  function applySoundPreference(prefs) {
+    if (!prefs || typeof prefs.sound !== 'boolean') return;
+    AudioFX.setMuted(!prefs.sound);
+    el.soundBtn.textContent = AudioFX.muted ? '🔇' : '🔊';
+  }
+
   function reportMission(id) {
     const done = state.completedMissions.size;
     withSchoolwijs(async (sw) => {
@@ -1323,6 +1329,10 @@
       // Saved language first, otherwise the speler's locale (e.g. nl-BE -> nl).
       I18n.restoreLang((sw.context.locale || '').slice(0, 2));
       applyLanguage();
+    });
+    withSchoolwijs((sw) => {
+      applySoundPreference(sw.context.preferences);
+      sw.on('preferences', applySoundPreference);
     });
     withSchoolwijs((sw) => {
       sw.progress(state.completedMissions.size, MISSION_IDS.length);

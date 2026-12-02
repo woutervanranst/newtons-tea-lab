@@ -987,3 +987,12 @@ button:focus-visible,
     text-align: center;
   }
 }
+
+/* Schoolwijs: the SDK sets this attribute when the pupil prefers less motion. */
+html[data-sw-reduced-motion="true"] *,
+html[data-sw-reduced-motion="true"] *::before,
+html[data-sw-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
