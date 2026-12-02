@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "newton",
+  "title": "Newton's Theelab",
+  "summary": "Kook water, giet het in een thermos en ontdek hoe snel thee afkoelt.",
+  "description": "Een speels keukenlab over de afkoelingswet van Newton. Leerlingen kiezen de temperatuur van de waterkoker, de kamertemperatuur en de isolatie van de thermos, en zien de temperatuurcurve live verschijnen. In een koude kamer bevriest het water en blijft de temperatuur even op 0 °C staan. Vier ontdekkingsmissies dagen hen uit om te experimenteren en curves te vergelijken.",
+  "cover": "assets/screenshot.png",
+  "languages": ["nl", "en"],
+  "grades": ["5", "6"],
+  "subjects": ["wereldorientatie"],
+  "duration": "15-20 min",
+  "modes": ["learner", "classroom"],
+  "uses": ["storage"],
+  "skills": {
+    "afkoeling": { "label": "Afkoeling en isolatie", "goals": ["wo.wetenschap.warmte"] }
+  },
+  "milestones": {
+    "first_brew": "Eerste Thee-onderzoeker: kook water en giet het in de thermos",
+    "super_keeper": "Warme Theebewaarder: na 2 uur nog boven 65 °C",
+    "arctic_cool": "Arctische Snelkoeler: van 85 °C naar onder 30 °C in 30 minuten",
+    "compare_curves": "Kromme-vergelijker: twee afkoelcurves vergelijken"
+  },
+  "authors": ["Wouter Van Ranst"],
+  "license": "CC-BY-NC-4.0",
+  "source": { "repo": "https://github.com/schoolwijs/app-newton" }
+}
